@@ -11,6 +11,7 @@
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon-180.png">
 <link rel="stylesheet" href="assets/css/style.css">
 <link rel="stylesheet" href="assets/css/courses.css">
+<link rel="stylesheet" href="assets/css/lesson-tabs.css">
 </head>
 <body>
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
@@ -66,7 +67,7 @@
     </div>
   </section>
 
-  <section class="section tight" style="padding-top:0">
+  <section class="section tight" style="padding-top:0;padding-bottom:34px">
     <div class="wrap">
       <div class="video-embed">
         <iframe src="https://www.youtube-nocookie.com/embed/kSNmjaRoqD0?rel=0"
@@ -81,27 +82,33 @@
   </section>
 
   <section class="section tight" style="padding-top:0">
-    <div class="wrap" style="max-width:820px">
-      <h2 style="font-size:clamp(21px,2.4vw,26px);margin-bottom:14px">ملخص الحلقة</h2>
-      <ul class="summary-list">
-          <li>تفسير لسورة الفاتحة آية آية، يبدأ بتلاوة السورة ثم ببيان معاني البسملة وأسماء الله الحسنى.</li>
-          <li>يشرح معنى «الحمد لله» و«رب العالمين» و«مالك يوم الدين»، ثم «إياك نعبد وإياك نستعين» و«اهدنا الصراط المستقيم».</li>
-          <li>يعرض سبع وقفات تدبرية في السورة، من أولها الوقوف بين يدي الله بالحمد إلى منزلة الهداية يوم القيامة.</li>
-          <li>يبيّن ما اشتملت عليه السورة من أنواع التوحيد الثلاثة، وإثبات النبوة والجزاء والقدر، والرد على أهل البدع.</li>
-          <li>يختم بثلاثة أعمال عملية وثلاثة توجيهات، وتلاوة آيات من سورة القصص.</li>
-      </ul>
-      <p class="progress-note">الملخص تحرير من التفريغ، ومحتاج اعتماد الفريق قبل النشر.</p>
-    </div>
-  </section>
+    <div class="wrap" style="max-width:860px">
+      <div class="lesson-tabs" data-lesson-tabs>
+        <div class="tabbar" role="tablist" aria-label="محتوى الدرس">
+          <button class="tab is-active" type="button" role="tab" id="ltab-summary" aria-controls="lpanel-summary" aria-selected="true" data-ltab="summary">ملخص</button>
+          <button class="tab" type="button" role="tab" id="ltab-transcript" aria-controls="lpanel-transcript" aria-selected="false" tabindex="-1" data-ltab="transcript">تفريغ</button>
+          <button class="tab" type="button" role="tab" id="ltab-questions" aria-controls="lpanel-questions" aria-selected="false" tabindex="-1" data-ltab="questions">أسئلة</button>
+        </div>
 
-  <section class="section paper" style="padding:56px 0">
-    <div class="wrap">
-      <h2 style="font-size:clamp(21px,2.4vw,26px);margin-bottom:14px">نص الحلقة (تفريغ منقّح)</h2>
-      <div class="notice">
-        <b>مراجعة بشرية مطلوبة قبل النشر</b>
-        <p>التفريغ ده اتصحّح من التفريغ الآلي اللي بيوفّره يوتيوب: تقسيم الجمل وعلامات الترقيم وضبط الكلمات الواضحة، من غير إعادة صياغة. محتاج مراجعة بشرية ومقارنة بالصوت قبل النشر، والآيات والأحاديث محتاجة مطابقة على المصادر. المواضع اللي فيها «[سقط من التفريغ الآلي]» أو أقواس مربعة محتاجة سماع من الفريق.</p>
-      </div>
-      <div class="reading" style="max-width:820px">
+        <div class="lpanel" id="lpanel-summary" role="tabpanel" aria-labelledby="ltab-summary" data-lpanel="summary" tabindex="0">
+          <h2 class="panel-title">ملخص الحلقة</h2>
+          <ul class="summary-list">
+            <li>تفسير لسورة الفاتحة آية آية، يبدأ بتلاوة السورة ثم ببيان معاني البسملة وأسماء الله الحسنى.</li>
+            <li>يشرح معنى «الحمد لله» و«رب العالمين» و«مالك يوم الدين»، ثم «إياك نعبد وإياك نستعين» و«اهدنا الصراط المستقيم».</li>
+            <li>يعرض سبع وقفات تدبرية في السورة، من أولها الوقوف بين يدي الله بالحمد إلى منزلة الهداية يوم القيامة.</li>
+            <li>يبيّن ما اشتملت عليه السورة من أنواع التوحيد الثلاثة، وإثبات النبوة والجزاء والقدر، والرد على أهل البدع.</li>
+            <li>يختم بثلاثة أعمال عملية وثلاثة توجيهات، وتلاوة آيات من سورة القصص.</li>
+          </ul>
+          <p class="progress-note">الملخص تحرير من التفريغ، ومحتاج اعتماد الفريق قبل النشر.</p>
+        </div>
+
+        <div class="lpanel" id="lpanel-transcript" role="tabpanel" aria-labelledby="ltab-transcript" data-lpanel="transcript" tabindex="0" hidden>
+          <h2 class="panel-title">نص الحلقة (تفريغ منقّح)</h2>
+          <div class="notice">
+            <b>مراجعة بشرية مطلوبة قبل النشر</b>
+            <p>التفريغ ده اتصحّح من التفريغ الآلي اللي بيوفّره يوتيوب: تقسيم الجمل وعلامات الترقيم وضبط الكلمات الواضحة، من غير إعادة صياغة. محتاج مراجعة بشرية ومقارنة بالصوت قبل النشر، والآيات والأحاديث محتاجة مطابقة على المصادر. المواضع اللي فيها «[سقط من التفريغ الآلي]» أو أقواس مربعة محتاجة سماع من الفريق.</p>
+          </div>
+          <div class="reading">
 <p>المفردون لبنة في بناء صرح الأمة.</p>
 <p>بسم الله الرحمن الرحيم: الحمد لله رب العالمين، الرحمن الرحيم، مالك يوم الدين، إياك نعبد وإياك نستعين، اهدنا الصراط المستقيم، صراط الذين أنعمت عليهم غير المغضوب عليهم ولا الضالين.</p>
 <p>بسم الله الرحمن الرحيم، الحمد لله، والصلاة والسلام على رسول الله، وعلى آله وصحبه ومن والاه، وبعد:</p>
@@ -133,90 +140,92 @@
 <p>ثانيًا: لن تعبد الله حق العبادة حتى يعينك الله على ذلك: «إياك نعبد وإياك نستعين».</p>
 <p>ثالثًا: الحذر من اتباع منهج اليهود، وهو تقديم الهوى على شرع الله تعالى: «المغضوب عليهم»؛ ومن منهج النصارى، وهو العبادة بالبدعة والجهل، وهم المذكورون في قوله «ولا الضالين».</p>
 <p>أعوذ بالله من الشيطان الرجيم: «إن الذي فرض عليك القرآن لرادك إلى معاد قل ربي أعلم من جاء بالهدى ومن هو في ضلال مبين وما كنت ترجو أن يلقى إليك الكتاب إلا رحمة من ربك فلا تكونن ظهيرًا للكافرين ولا يصدنك عن آيات الله بعد إذ أنزلت إليك وادع إلى ربك ولا تكونن من المشركين ولا تدع مع الله إلهًا آخر لا إله إلا هو كل شيء هالك إلا وجهه له الحكم وإليه ترجعون».</p>
-      </div>
-      <div class="approval">
-        <div>
-          <b>اعتماد الفريق</b>
-          <p>الحالة: مسودة غير معتمدة · الاعتماد بيتسجل هنا بعد المراجعة.</p>
+          </div>
+          <div class="approval">
+            <div>
+              <b>اعتماد الفريق</b>
+              <p>الحالة: مسودة غير معتمدة · الاعتماد بيتسجل هنا بعد المراجعة.</p>
+            </div>
+            <div class="approval-box">
+              <span>المراجع: ــــــــــــ</span>
+              <span>التاريخ: ــــــــــــ</span>
+              <span class="pill">بانتظار الاعتماد</span>
+            </div>
+          </div>
         </div>
-        <div class="approval-box">
-          <span>المراجع: ــــــــــــ</span>
-          <span>التاريخ: ــــــــــــ</span>
-          <span class="pill">بانتظار الاعتماد</span>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <section class="section" id="questions" style="padding:56px 0">
-    <div class="wrap" data-lesson-page="1" data-course="quran">
-      <h2 style="font-size:clamp(21px,2.4vw,26px);margin-bottom:10px">أسئلة على نص الحلقة</h2>
-      <p style="color:var(--ink-soft);font-size:15.5px;max-width:700px;margin-bottom:22px">٥ أسئلة من نص التفريغ نفسه، ومحتاجة اعتماد الفريق مع التفريغ.</p>
+        <div class="lpanel" id="lpanel-questions" role="tabpanel" aria-labelledby="ltab-questions" data-lpanel="questions" tabindex="0" hidden>
+          <div data-lesson-page="1" data-course="quran">
+            <h2 class="panel-title">أسئلة على نص الحلقة</h2>
+            <p class="panel-lead">٥ أسئلة من نص التفريغ نفسه، ومحتاجة اعتماد الفريق مع التفريغ.</p>
 
-      <div class="question" data-question="1" data-correct="2">
-        <div class="qhead"><span class="qnum">سؤال ١</span></div>
-        <p class="qtext">الحلقة فيها كم وقفة تدبرية؟</p>
-        <label class="opt"><input type="radio" name="q1" value="0"><span>ثلاث</span></label>
-        <label class="opt"><input type="radio" name="q1" value="1"><span>خمس</span></label>
-        <label class="opt"><input type="radio" name="q1" value="2"><span>سبع</span></label>
-        <div class="qfoot">
-          <button type="button" class="btn btn-primary" data-check>تحقق من الإجابة</button>
-          <span class="qresult" data-result role="status"></span>
-        </div>
-      </div>
-      <div class="question" data-question="2" data-correct="1">
-        <div class="qhead"><span class="qnum">سؤال ٢</span></div>
-        <p class="qtext">توحيد الربوبية يؤخذ من قوله تعالى:</p>
-        <label class="opt"><input type="radio" name="q2" value="0"><span>«إياك نعبد»</span></label>
-        <label class="opt"><input type="radio" name="q2" value="1"><span>«رب العالمين»</span></label>
-        <label class="opt"><input type="radio" name="q2" value="2"><span>«الحمد لله»</span></label>
-        <div class="qfoot">
-          <button type="button" class="btn btn-primary" data-check>تحقق من الإجابة</button>
-          <span class="qresult" data-result role="status"></span>
-        </div>
-      </div>
-      <div class="question" data-question="3" data-correct="0">
-        <div class="qhead"><span class="qnum">سؤال ٣</span></div>
-        <p class="qtext">الحاجة إلى الهدى أعظم من الحاجة إلى إيه؟</p>
-        <label class="opt"><input type="radio" name="q3" value="0"><span>النصر والرزق</span></label>
-        <label class="opt"><input type="radio" name="q3" value="1"><span>المال والولد</span></label>
-        <label class="opt"><input type="radio" name="q3" value="2"><span>الصحة والعافية</span></label>
-        <div class="qfoot">
-          <button type="button" class="btn btn-primary" data-check>تحقق من الإجابة</button>
-          <span class="qresult" data-result role="status"></span>
-        </div>
-      </div>
-      <div class="question" data-question="4" data-correct="0">
-        <div class="qhead"><span class="qnum">سؤال ٤</span></div>
-        <p class="qtext">منهج النصارى في العبادة اللي حذّرت منه الحلقة:</p>
-        <label class="opt"><input type="radio" name="q4" value="0"><span>البدعة والجهل</span></label>
-        <label class="opt"><input type="radio" name="q4" value="1"><span>ترك العمل</span></label>
-        <label class="opt"><input type="radio" name="q4" value="2"><span>تقديم الهوى</span></label>
-        <div class="qfoot">
-          <button type="button" class="btn btn-primary" data-check>تحقق من الإجابة</button>
-          <span class="qresult" data-result role="status"></span>
-        </div>
-      </div>
-      <div class="question" data-question="5" data-correct="1">
-        <div class="qhead"><span class="qnum">سؤال ٥</span></div>
-        <p class="qtext">قسم «العمل بالآيات» فيه كم عمل؟</p>
-        <label class="opt"><input type="radio" name="q5" value="0"><span>اثنان</span></label>
-        <label class="opt"><input type="radio" name="q5" value="1"><span>ثلاثة</span></label>
-        <label class="opt"><input type="radio" name="q5" value="2"><span>أربعة</span></label>
-        <div class="qfoot">
-          <button type="button" class="btn btn-primary" data-check>تحقق من الإجابة</button>
-          <span class="qresult" data-result role="status"></span>
-        </div>
-      </div>
+            <div class="question" data-question="1" data-correct="2">
+              <div class="qhead"><span class="qnum">سؤال ١</span></div>
+              <p class="qtext">الحلقة فيها كم وقفة تدبرية؟</p>
+              <label class="opt"><input type="radio" name="q1" value="0"><span>ثلاث</span></label>
+              <label class="opt"><input type="radio" name="q1" value="1"><span>خمس</span></label>
+              <label class="opt"><input type="radio" name="q1" value="2"><span>سبع</span></label>
+              <div class="qfoot">
+                <button type="button" class="btn btn-primary" data-check>تحقق من الإجابة</button>
+                <span class="qresult" data-result role="status"></span>
+              </div>
+            </div>
+            <div class="question" data-question="2" data-correct="1">
+              <div class="qhead"><span class="qnum">سؤال ٢</span></div>
+              <p class="qtext">توحيد الربوبية يؤخذ من قوله تعالى:</p>
+              <label class="opt"><input type="radio" name="q2" value="0"><span>«إياك نعبد»</span></label>
+              <label class="opt"><input type="radio" name="q2" value="1"><span>«رب العالمين»</span></label>
+              <label class="opt"><input type="radio" name="q2" value="2"><span>«الحمد لله»</span></label>
+              <div class="qfoot">
+                <button type="button" class="btn btn-primary" data-check>تحقق من الإجابة</button>
+                <span class="qresult" data-result role="status"></span>
+              </div>
+            </div>
+            <div class="question" data-question="3" data-correct="0">
+              <div class="qhead"><span class="qnum">سؤال ٣</span></div>
+              <p class="qtext">الحاجة إلى الهدى أعظم من الحاجة إلى إيه؟</p>
+              <label class="opt"><input type="radio" name="q3" value="0"><span>النصر والرزق</span></label>
+              <label class="opt"><input type="radio" name="q3" value="1"><span>المال والولد</span></label>
+              <label class="opt"><input type="radio" name="q3" value="2"><span>الصحة والعافية</span></label>
+              <div class="qfoot">
+                <button type="button" class="btn btn-primary" data-check>تحقق من الإجابة</button>
+                <span class="qresult" data-result role="status"></span>
+              </div>
+            </div>
+            <div class="question" data-question="4" data-correct="0">
+              <div class="qhead"><span class="qnum">سؤال ٤</span></div>
+              <p class="qtext">منهج النصارى في العبادة اللي حذّرت منه الحلقة:</p>
+              <label class="opt"><input type="radio" name="q4" value="0"><span>البدعة والجهل</span></label>
+              <label class="opt"><input type="radio" name="q4" value="1"><span>ترك العمل</span></label>
+              <label class="opt"><input type="radio" name="q4" value="2"><span>تقديم الهوى</span></label>
+              <div class="qfoot">
+                <button type="button" class="btn btn-primary" data-check>تحقق من الإجابة</button>
+                <span class="qresult" data-result role="status"></span>
+              </div>
+            </div>
+            <div class="question" data-question="5" data-correct="1">
+              <div class="qhead"><span class="qnum">سؤال ٥</span></div>
+              <p class="qtext">قسم «العمل بالآيات» فيه كم عمل؟</p>
+              <label class="opt"><input type="radio" name="q5" value="0"><span>اثنان</span></label>
+              <label class="opt"><input type="radio" name="q5" value="1"><span>ثلاثة</span></label>
+              <label class="opt"><input type="radio" name="q5" value="2"><span>أربعة</span></label>
+              <div class="qfoot">
+                <button type="button" class="btn btn-primary" data-check>تحقق من الإجابة</button>
+                <span class="qresult" data-result role="status"></span>
+              </div>
+            </div>
 
-      <div class="done-box" style="margin-top:34px">
-        <div>
-          <b>خلصت الجزء ده؟</b>
-          <p>علّم عليه عشان يتحسب في تقدمك جوه الدورة.</p>
-          <p data-done-msg hidden style="color:#2E7D32;font-weight:700;margin-top:8px">تم إنهاء الدرس. <a href="course-quran.html" style="text-decoration:underline">ارجع للدورة</a> وشوف التقدم.</p>
-        </div>
-        <div class="side">
-          <button class="btn btn-primary" type="button" data-complete aria-pressed="false">علّم الدرس كمكتمل</button>
+            <div class="done-box" style="margin-top:34px">
+              <div>
+                <b>خلصت الجزء ده؟</b>
+                <p>علّم عليه عشان يتحسب في تقدمك جوه الدورة.</p>
+                <p data-done-msg hidden style="color:#2E7D32;font-weight:700;margin-top:8px">تم إنهاء الدرس. <a href="course-quran.html" style="text-decoration:underline">ارجع للدورة</a> وشوف التقدم.</p>
+              </div>
+              <div class="side">
+                <button class="btn btn-primary" type="button" data-complete aria-pressed="false">علّم الدرس كمكتمل</button>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -255,5 +264,6 @@
 
 <script src="assets/js/main.js"></script>
 <script src="assets/js/courses.js"></script>
+<script src="assets/js/lesson-tabs.js"></script>
 </body>
 </html>
