@@ -142,3 +142,34 @@
 .summary-list{display:grid;gap:10px;padding:0;margin:0}
 .summary-list li{position:relative;padding-inline-start:20px;font-size:16.5px;line-height:1.95;color:var(--ink)}
 .summary-list li::before{content:"";position:absolute;inset-inline-start:0;top:14px;width:6px;height:6px;border-radius:50%;background:var(--brand)}
+
+/* ===== الحساب والشهادة ===== */
+.mode-note{display:inline-block;margin-top:16px;padding:8px 14px;border-radius:10px;font-size:14px;border:1px solid var(--line);background:var(--paper-2);color:var(--ink-soft)}
+.mode-note.demo{border-color:#FDBA4D;background:rgba(253,186,77,.12)}
+.mode-note.ok{border-color:var(--brand-soft);background:var(--c-mint)}
+.tabs{display:flex;gap:8px;margin:24px 0 16px}
+.tab{padding:10px 20px;border-radius:999px;border:1px solid var(--line);background:#fff;font-family:inherit;font-size:15px;font-weight:500;color:var(--ink-soft);cursor:pointer}
+.tab.is-active{background:var(--c-mint);border-color:var(--brand-soft);color:var(--ink);font-weight:700}
+.form-card{border:1px solid var(--line);border-radius:var(--radius);padding:26px;background:#fff;display:grid;gap:14px;margin-top:18px}
+.field{display:grid;gap:6px}
+.field span{font-size:14px;color:var(--ink-soft);font-weight:500}
+.field input{padding:12px 14px;border:1px solid var(--brand-gray);border-radius:10px;font-family:inherit;font-size:16px;background:#fff;color:var(--ink)}
+.field input:focus{outline:2px solid var(--brand);outline-offset:1px;border-color:var(--brand)}
+.profile-card{border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;background:#fff;display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:20px}
+.profile-card .ico{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--c-mint);font-weight:700;font-size:20px;color:#062A28}
+.profile-card .body{flex:1;min-width:180px}
+.profile-card h3{font-size:18px;font-weight:700}
+.profile-card p{font-size:14px;color:var(--ink-soft);margin-top:2px}
+.exam-form{display:grid;gap:14px}
+.certificate{border:2px solid var(--brand);border-radius:var(--radius);padding:52px 40px;background:linear-gradient(180deg,#fff,var(--paper-2));text-align:center;position:relative}
+.cert-logo{margin:0 auto 18px}
+.cert-kicker{font-size:14px;letter-spacing:1px;color:var(--ink-soft);font-weight:500}
+.cert-name{font-size:clamp(28px,4vw,44px);margin:16px 0 10px;color:var(--ink)}
+.cert-text{color:var(--ink-soft);font-size:16px}
+.cert-course{font-size:clamp(20px,2.6vw,28px);font-weight:700;color:#067B79;margin:10px 0 14px}
+.cert-meta{display:flex;gap:26px;justify-content:center;flex-wrap:wrap;margin-top:30px;font-size:14px;color:var(--ink-soft);border-top:1px solid var(--line);padding-top:20px}
+.cert-meta b{color:var(--ink)}
+.cert-foot{margin-top:18px;font-size:12.5px;color:var(--ink-faint)}
+@media print{.review-bar,.site-header,.site-footer,.crumbs,.btn{display:none !important}.certificate{border-color:#04A6A4}}
+
+[hidden]{display:none !important}
