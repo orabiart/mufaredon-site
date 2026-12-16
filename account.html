@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حسابي، المفردون</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#04A6A4">
+<link rel="icon" href="assets/img/favicon-64.png" type="image/png">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/courses.css">
+<script src="assets/js/firebase-config.js"></script>
+<script src="assets/js/muf-auth.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+
+<div class="review-bar">
+  <div class="wrap">
+    <b>نسخة مراجعة خاصة</b>
+    <span>بنية الحسابات والشهادات — نموذج غير منشور وغير مربوط بالقنوات.</span>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="المفردون، الصفحة الرئيسية">
+      <img src="assets/img/logo-color-200.png" width="226" height="200" alt="المفردون">
+    </a>
+    <nav class="nav" aria-label="التنقل الرئيسي">
+      <a href="index.html">الرئيسية</a>
+      <a href="about.html">عن الفريق</a>
+      <a href="content.html">المحتوى</a>
+      <a href="courses.html">الدورات</a>
+      <a href="start.html">ابدأ من هنا</a>
+      <a href="contact.html">تواصل</a>
+    </nav>
+    <a class="header-cta" href="account.html">حسابي</a>
+    <button class="burger" aria-label="فتح القائمة" aria-expanded="false" aria-controls="mobile-nav"><span></span></button>
+  </div>
+  <div class="mobile-nav" id="mobile-nav">
+    <a href="index.html">الرئيسية</a>
+    <a href="about.html">عن الفريق</a>
+    <a href="content.html">المحتوى</a>
+    <a href="courses.html">الدورات</a>
+    <a href="start.html">ابدأ من هنا</a>
+    <a href="contact.html">تواصل</a>
+    <a href="account.html">حسابي</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="section tight">
+    <div class="wrap" style="max-width:640px">
+      <span class="label">الحساب</span>
+      <h1 style="font-size:clamp(26px,3.6vw,36px)">حسابك في المفردون</h1>
+      <p style="color:var(--ink-soft);margin-top:12px">الحساب بيستخدم لحفظ تقدمك وإصدار شهادة الدورة باسمك. مش مطلوب منك تدفع حاجة.</p>
+      <p class="mode-note" data-mode hidden></p>
+
+      <div data-auth-out>
+        <div class="tabs" role="tablist">
+          <button class="tab is-active" data-tab="signin" type="button">دخول</button>
+          <button class="tab" data-tab="signup" type="button">حساب جديد</button>
+        </div>
+
+        <form class="form-card" data-form="signin" autocomplete="on">
+          <label class="field"><span>الإيميل</span><input type="email" name="email" required dir="ltr"></label>
+          <label class="field"><span>كلمة السر</span><input type="password" name="password" required dir="ltr"></label>
+          <button class="btn btn-primary" type="submit">دخول</button>
+          <button class="btn btn-ghost" type="button" data-google>الدخول بحساب جوجل</button>
+        </form>
+
+        <form class="form-card" data-form="signup" hidden>
+          <label class="field"><span>الاسم الكامل</span><input type="text" name="name" required></label>
+          <label class="field"><span>الإيميل</span><input type="email" name="email" required dir="ltr"></label>
+          <label class="field"><span>كلمة السر</span><input type="password" name="password" minlength="6" required dir="ltr"></label>
+          <p class="progress-note">الاسم الكامل بيتطلب مرة واحدة عند التسجيل، وبيظهر في الشهادة.</p>
+          <button class="btn btn-primary" type="submit">إنشاء الحساب</button>
+        </form>
+
+        <p class="qresult no" data-err role="alert"></p>
+      </div>
+
+      <div data-auth-in hidden>
+        <form class="form-card" data-form="name" hidden>
+          <label class="field"><span>الاسم الكامل (مرة واحدة)</span><input type="text" name="name" required></label>
+          <button class="btn btn-primary" type="submit">حفظ الاسم</button>
+        </form>
+
+        <div class="profile-card" data-profile hidden>
+          <div class="ico">م</div>
+          <div class="body">
+            <h3 data-p-name>—</h3>
+            <p data-p-email dir="ltr">—</p>
+            <p class="progress-note">الحالة: <span data-p-mode>—</span></p>
+          </div>
+          <button class="btn btn-ghost" type="button" data-signout>خروج</button>
+        </div>
+
+        <h2 style="font-size:20px;margin:26px 0 12px">شهاداتي</h2>
+        <div data-certs class="lesson-rows"></div>
+        <p style="margin-top:22px;display:flex;gap:12px;flex-wrap:wrap">
+          <a class="btn btn-primary" href="exam-quran.html">اختبار دورة «في صحبة القرآن»</a>
+          <a class="btn btn-ghost" href="course-quran.html">الدورة</a>
+        </p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  var A = window.MufAuth;
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var err = $('[data-err]');
+
+  function showErr(m) { if (err) { err.textContent = m || ''; } }
+
+  function fmt(iso) {
+    try { return new Date(iso).toLocaleDateString('ar-EG', { year: 'numeric', month: 'long', day: 'numeric' }); }
+    catch (e) { return iso || ''; }
+  }
+
+  function renderSignedOut() {
+    $('[data-auth-out]').hidden = false;
+    $('[data-auth-in]').hidden = true;
+  }
+
+  async function renderSignedIn(user) {
+    $('[data-auth-out]').hidden = true;
+    $('[data-auth-in]').hidden = false;
+    var nameForm = $('[data-form="name"]');
+    if (!user.name) {
+      nameForm.hidden = false;
+      $('[data-profile]').hidden = true;
+      return;
+    }
+    nameForm.hidden = true;
+    $('[data-profile]').hidden = false;
+    $('[data-p-name]').textContent = user.name;
+    $('[data-p-email]').textContent = user.email || '';
+    $('[data-p-mode]').textContent = A.mode === 'firebase' ? 'حساب Firebase' : 'حساب تجريبي محلي';
+    var box = $('[data-certs]');
+    box.innerHTML = '';
+    var certs = await A.myCertificates(user.uid);
+    if (!certs.length) {
+      box.innerHTML = '<p class="progress-note">لسه مفيش شهادات. اجتز اختبار الدورة عشان تتولد شهادتك.</p>';
+      return;
+    }
+    certs.forEach(function (c) {
+      var row = document.createElement('div');
+      row.className = 'lesson-row';
+      row.innerHTML = '<div class="num">✓</div><div class="body"><h3>' + (c.courseTitle || c.courseId) +
+        '</h3><p>' + fmt(c.issuedAt) + ' · ' + c.id + '</p></div>' +
+        '<div class="end"><a class="btn btn-ghost" style="padding:9px 16px;font-size:14px" href="certificate.html?id=' +
+        encodeURIComponent(c.id) + '">اعرض الشهادة</a></div>';
+      box.appendChild(row);
+    });
+  }
+
+  function setMode() {
+    var n = $('[data-mode]');
+    if (!n) return;
+    n.hidden = false;
+    if (A.mode === 'firebase') {
+      n.className = 'mode-note ok';
+      n.textContent = 'متصل بـFirebase.';
+    } else {
+      n.className = 'mode-note demo';
+      n.textContent = 'وضع تجريبي: Firebase مش متظبط، فالحسابات والشهادات بتتحفظ في المتصفح ده بس.';
+    }
+  }
+
+  setMode();
+
+  // التابات
+  document.querySelectorAll('.tab').forEach(function (t) {
+    t.addEventListener('click', function () {
+      document.querySelectorAll('.tab').forEach(function (x) { x.classList.remove('is-active'); });
+      t.classList.add('is-active');
+      var which = t.getAttribute('data-tab');
+      $('[data-form="signin"]').hidden = which !== 'signin';
+      $('[data-form="signup"]').hidden = which !== 'signup';
+      showErr('');
+    });
+  });
+
+  $('[data-form="signin"]').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    showErr('');
+    var f = e.target;
+    try {
+      var u = await A.signIn(f.email.value.trim(), f.password.value);
+      renderSignedIn(u);
+    } catch (ex) { showErr(ex.message || 'تعذّر الدخول'); }
+  });
+
+  $('[data-form="signup"]').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    showErr('');
+    var f = e.target;
+    try {
+      var u = await A.signUp(f.email.value.trim(), f.password.value, f.name.value.trim());
+      renderSignedIn(u);
+    } catch (ex) { showErr(ex.message || 'تعذّر إنشاء الحساب'); }
+  });
+
+  $('[data-form="name"]').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    showErr('');
+    var f = e.target;
+    try {
+      var u = await A.saveName(f.name.value.trim());
+      renderSignedIn(u);
+    } catch (ex) { showErr(ex.message || 'تعذّر حفظ الاسم'); }
+  });
+
+  var g = $('[data-google]');
+  if (g) g.addEventListener('click', async function () {
+    showErr('');
+    try {
+      var u = await A.signInGoogle();
+      renderSignedIn(u);
+    } catch (ex) { showErr(ex.message || 'تعذّر الدخول بجوجل'); }
+  });
+
+  $('[data-signout]').addEventListener('click', async function () {
+    await A.signOut();
+    location.reload();
+  });
+
+  A.onChange(function (u) { if (u) renderSignedIn(u); else renderSignedOut(); });
+  if (A.mode !== 'firebase') {
+    var u = A.currentUser();
+    if (u) renderSignedIn(u); else renderSignedOut();
+  }
+})();
+</script>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-bottom" style="margin-top:0;border-top:0;justify-content:center">
+      <span>© ٢٠٢٦ فريق المفردون</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+<script src="assets/js/courses.js"></script>
+</body>
+</html>

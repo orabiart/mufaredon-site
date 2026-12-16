@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>شهادة إتمام دورة، المفردون</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#04A6A4">
+<link rel="icon" href="assets/img/favicon-64.png" type="image/png">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/courses.css">
+<script src="assets/js/firebase-config.js"></script>
+<script src="assets/js/muf-auth.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+
+<div class="review-bar">
+  <div class="wrap">
+    <b>نسخة مراجعة خاصة</b>
+    <span>بنية الحسابات والشهادات — نموذج غير منشور وغير مربوط بالقنوات.</span>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="المفردون، الصفحة الرئيسية">
+      <img src="assets/img/logo-color-200.png" width="226" height="200" alt="المفردون">
+    </a>
+    <nav class="nav" aria-label="التنقل الرئيسي">
+      <a href="index.html">الرئيسية</a>
+      <a href="about.html">عن الفريق</a>
+      <a href="content.html">المحتوى</a>
+      <a href="courses.html">الدورات</a>
+      <a href="start.html">ابدأ من هنا</a>
+      <a href="contact.html">تواصل</a>
+    </nav>
+    <a class="header-cta" href="account.html">حسابي</a>
+    <button class="burger" aria-label="فتح القائمة" aria-expanded="false" aria-controls="mobile-nav"><span></span></button>
+  </div>
+  <div class="mobile-nav" id="mobile-nav">
+    <a href="index.html">الرئيسية</a>
+    <a href="about.html">عن الفريق</a>
+    <a href="content.html">المحتوى</a>
+    <a href="courses.html">الدورات</a>
+    <a href="start.html">ابدأ من هنا</a>
+    <a href="contact.html">تواصل</a>
+    <a href="account.html">حسابي</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="section tight">
+    <div class="wrap" style="max-width:900px">
+      <p style="margin-bottom:18px"><a href="account.html" class="crumbs" style="display:inline-flex;gap:8px">← رجوع للحساب</a></p>
+      <div data-empty hidden>
+        <h1 style="font-size:24px">الشهادة مش موجودة</h1>
+        <p style="color:var(--ink-soft);margin-top:10px">اللينك ممكن يكون ناقص أو الشهادة مش متسجلة. ارجع لصفحة الحساب.</p>
+      </div>
+      <article class="certificate" data-cert hidden>
+        <img class="cert-logo" src="assets/img/logo-color-200.png" alt="المفردون" width="120">
+        <p class="cert-kicker">شهادة إتمام دورة</p>
+        <h1 class="cert-name" data-c-name>—</h1>
+        <p class="cert-text">أتمّ بنجاح دورة</p>
+        <p class="cert-course" data-c-course>—</p>
+        <p class="cert-text">على منصة فريق المفردون</p>
+        <div class="cert-meta">
+          <span>تاريخ الإصدار: <b data-c-date>—</b></span>
+          <span>رقم الشهادة: <b data-c-id dir="ltr">—</b></span>
+          <span>النتيجة: <b data-c-score>—</b></span>
+        </div>
+        <p class="cert-foot">للتحقق من الشهادة استخدم رقم الشهادة على موقع المفردون.</p>
+      </article>
+      <p style="margin-top:22px" data-print hidden><button class="btn btn-primary" type="button" onclick="window.print()">اطبع / احفظ PDF</button></p>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  var A = window.MufAuth;
+  var id = new URLSearchParams(location.search).get('id');
+  var empty = document.querySelector('[data-empty]');
+  var box = document.querySelector('[data-cert]');
+
+  function fmt(iso) {
+    try { return new Date(iso).toLocaleDateString('ar-EG', { year: 'numeric', month: 'long', day: 'numeric' }); }
+    catch (e) { return iso || '—'; }
+  }
+
+  (async function () {
+    if (!id) { empty.hidden = false; return; }
+    var c = null;
+    try { c = await A.getCertificate(id); } catch (e) {}
+    if (!c) { empty.hidden = false; return; }
+    box.hidden = false;
+    document.querySelector('[data-print]').hidden = false;
+    document.querySelector('[data-c-name]').textContent = c.name || '—';
+    document.querySelector('[data-c-course]').textContent = c.courseTitle || c.courseId || '—';
+    document.querySelector('[data-c-date]').textContent = fmt(c.issuedAt);
+    document.querySelector('[data-c-id]').textContent = c.id || id;
+    document.querySelector('[data-c-score]').textContent = c.score || '—';
+  })();
+})();
+</script>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-bottom" style="margin-top:0;border-top:0;justify-content:center">
+      <span>© ٢٠٢٦ فريق المفردون</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+<script src="assets/js/courses.js"></script>
+</body>
+</html>

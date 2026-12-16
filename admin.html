@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحة الفريق، المفردون</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#04A6A4">
+<link rel="icon" href="assets/img/favicon-64.png" type="image/png">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/courses.css">
+<script src="assets/js/firebase-config.js"></script>
+<script src="assets/js/muf-auth.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+
+<div class="review-bar">
+  <div class="wrap">
+    <b>نسخة مراجعة خاصة</b>
+    <span>بنية الحسابات والشهادات — نموذج غير منشور وغير مربوط بالقنوات.</span>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="المفردون، الصفحة الرئيسية">
+      <img src="assets/img/logo-color-200.png" width="226" height="200" alt="المفردون">
+    </a>
+    <nav class="nav" aria-label="التنقل الرئيسي">
+      <a href="index.html">الرئيسية</a>
+      <a href="about.html">عن الفريق</a>
+      <a href="content.html">المحتوى</a>
+      <a href="courses.html">الدورات</a>
+      <a href="start.html">ابدأ من هنا</a>
+      <a href="contact.html">تواصل</a>
+    </nav>
+    <a class="header-cta" href="account.html">حسابي</a>
+    <button class="burger" aria-label="فتح القائمة" aria-expanded="false" aria-controls="mobile-nav"><span></span></button>
+  </div>
+  <div class="mobile-nav" id="mobile-nav">
+    <a href="index.html">الرئيسية</a>
+    <a href="about.html">عن الفريق</a>
+    <a href="content.html">المحتوى</a>
+    <a href="courses.html">الدورات</a>
+    <a href="start.html">ابدأ من هنا</a>
+    <a href="contact.html">تواصل</a>
+    <a href="account.html">حسابي</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="section tight">
+    <div class="wrap">
+      <span class="label">لوحة الفريق</span>
+      <h1 style="font-size:clamp(24px,3.2vw,32px)">المشتركون والشهادات</h1>
+      <p class="mode-note" data-gate hidden></p>
+
+      <div data-admin hidden>
+        <div class="grid cols-2" style="margin:24px 0 30px">
+          <article class="card"><div class="meta"><span class="pill">المشتركون</span></div><h3 data-count-users>٠</h3><p>حساب مسجل</p></article>
+          <article class="card"><div class="meta"><span class="pill">الشهادات</span></div><h3 data-count-certs>٠</h3><p>شهادة صادرة</p></article>
+        </div>
+
+        <h2 style="font-size:19px;margin-bottom:12px">المشتركون</h2>
+        <div class="lesson-rows" data-users></div>
+
+        <h2 style="font-size:19px;margin:30px 0 12px">الشهادات الصادرة</h2>
+        <div class="lesson-rows" data-certs></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  var A = window.MufAuth;
+  var gate = document.querySelector('[data-gate]');
+  var box = document.querySelector('[data-admin]');
+
+  function fmt(iso) {
+    try { return new Date(iso).toLocaleDateString('ar-EG', { year: 'numeric', month: 'long', day: 'numeric' }); }
+    catch (e) { return '—'; }
+  }
+
+  async function load() {
+    var d = await A.adminData();
+    document.querySelector('[data-count-users]').textContent = d.users.length;
+    document.querySelector('[data-count-certs]').textContent = d.certificates.length;
+    var u = document.querySelector('[data-users]');
+    u.innerHTML = d.users.length ? '' : '<p class="progress-note">مفيش مشتركين بعد.</p>';
+    d.users.forEach(function (x) {
+      var r = document.createElement('div');
+      r.className = 'lesson-row';
+      r.innerHTML = '<div class="num">•</div><div class="body"><h3>' + (x.name || '—') +
+        '</h3><p dir="ltr" style="text-align:right">' + (x.email || '') + '</p></div>';
+      u.appendChild(r);
+    });
+    var c = document.querySelector('[data-certs]');
+    c.innerHTML = d.certificates.length ? '' : '<p class="progress-note">مفيش شهادات صادرة بعد.</p>';
+    d.certificates.forEach(function (x) {
+      var r = document.createElement('div');
+      r.className = 'lesson-row';
+      r.innerHTML = '<div class="num">✓</div><div class="body"><h3>' + (x.name || '—') + '</h3><p>' +
+        (x.courseTitle || x.courseId) + ' · ' + fmt(x.issuedAt) + ' · <span dir="ltr">' + (x.id || '') + '</span></p></div>' +
+        '<div class="end"><a class="btn btn-ghost" style="padding:9px 16px;font-size:14px" href="certificate.html?id=' +
+        encodeURIComponent(x.id || '') + '">اعرض</a></div>';
+      c.appendChild(r);
+    });
+  }
+
+  function paint(user) {
+    if (!user) {
+      gate.hidden = false;
+      gate.className = 'mode-note demo';
+      gate.innerHTML = 'لازم تسجل دخول بحساب الفريق. <a href="account.html" style="text-decoration:underline">افتح الحساب</a>';
+      box.hidden = true;
+      return;
+    }
+    if (!A.isAdmin(user)) {
+      gate.hidden = false;
+      gate.className = 'mode-note demo';
+      gate.textContent = 'الحساب ده مش من إيميلات الفريق (' + (user.email || '') + ').';
+      box.hidden = true;
+      return;
+    }
+    gate.hidden = true;
+    box.hidden = false;
+    load();
+  }
+
+  A.onChange(paint);
+  if (A.mode !== 'firebase') paint(A.currentUser());
+})();
+</script>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-bottom" style="margin-top:0;border-top:0;justify-content:center">
+      <span>© ٢٠٢٦ فريق المفردون</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+<script src="assets/js/courses.js"></script>
+</body>
+</html>
