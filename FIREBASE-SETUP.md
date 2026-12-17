@@ -1,16 +1,25 @@
 # إعداد الحسابات والشهادات (Firebase — خطة Spark المجانية)
 
 الكود جاهز في `assets/js/muf-auth.js`، وبيفتح صفحة الحساب والاختبار والشهادة ولوحة الفريق.
-دلوقتي شغال في **وضع تجريبي**: الحسابات والشهادات بتتحفظ في متصفح الزائر بس، وده كافي للمعاينة مش للنشر.
+المفاتيح بقت متظبطة على مشروع `mufaredon`، فلما تتحمّل الصفحة بيدخل **وضع Firebase** تلقائيًا.
+لو المفاتيح اتشالت أو نقصت، بيرجع لوضع تجريبي محلي (localStorage) للعرض بس، وبيظهر تنبيه واضح في صفحة الحساب.
 
-## اللي محتاجينه من الفريق (موافقة + خطوات)
+## حالة الإعداد
 
-1. **مشروع Firebase جديد** على حساب جوجل بتاع الفريق، على خطة **Spark** (مجانية، من غير كارت ولا Blaze).
-2. **Authentication** → تفعيل مزوّدين: Email/Password، وGoogle (اختياري).
-3. **Firestore Database** → إنشاء قاعدة بيانات في وضع الإنتاج، واختيار منطقة قريبة (مثل `eur3` أو `me-central1` لو متاحة).
-4. نسخ **مفاتيح تطبيق الويب** (Project settings → Your apps → Web) ولصقها في `assets/js/firebase-config.js`.
-5. نشر قواعد الأمان من `firestore.rules` (Firebase Console → Firestore → Rules).
-6. تحديد إيميل الفريق في مكانين: `MUF_ADMIN_EMAILS` في `firebase-config.js`، و`isAdmin()` في `firestore.rules`.
+1. مشروع Firebase `mufaredon` على خطة **Spark** — تم.
+2. Authentication: Email/Password وGoogle — تم التفعيل.
+3. Firestore في وضع الإنتاج — تم الإنشاء.
+4. مفاتيح تطبيق الويب في `assets/js/firebase-config.js` — تم.
+
+## اللي فاضل
+
+5. **نشر القواعد**: Firebase Console → Firestore → Rules → الصق نص `firestore.rules` كما هو → Publish.
+6. **الدومينات المسموحة**: Authentication → Settings → Authorized domains → ضيف دومين المعاينة
+   `mufaredon-git-courses-preview-orabi.vercel.app` (ومرة واحدة دومين الموقع النهائي بعد النشر).
+   من غيرها زرار «الدخول بجوجل» بيرفض، والدخول بالإيميل وكلمة السر بيفضل شغال.
+7. **إيميل الفريق**: `almufaredon@gmail.com` حاليًا في `MUF_ADMIN_EMAILS` وفي `isAdmin()`.
+   لازم يعمل حساب في الموقع بنفس الإيميل ده عشان لوحة `admin.html` تفتح له.
+   لو هيدخل بإيميل تاني، يتغيّر في المكانين مع بعض.
 
 ## ليه Email/Password مع Google كخيار
 

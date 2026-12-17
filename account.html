@@ -164,10 +164,10 @@
     n.hidden = false;
     if (A.mode === 'firebase') {
       n.className = 'mode-note ok';
-      n.textContent = 'متصل بـFirebase.';
+      n.textContent = 'متصل بـFirebase: الحسابات والشهادات بتتحفظ في قاعدة بيانات المشروع.';
     } else {
       n.className = 'mode-note demo';
-      n.textContent = 'وضع تجريبي: Firebase مش متظبط، فالحسابات والشهادات بتتحفظ في المتصفح ده بس.';
+      n.textContent = A.configProblem || 'وضع تجريبي: Firebase مش متظبط، فالحسابات والشهادات بتتحفظ في المتصفح ده بس.';
     }
   }
 
