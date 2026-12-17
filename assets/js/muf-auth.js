@@ -4,7 +4,11 @@
   'use strict';
 
   var CFG = window.MUF_FIREBASE_CONFIG || null;
-  var READY = !!(CFG && CFG.apiKey && CFG.projectId && CFG.appId);
+  var NEED = ['apiKey', 'authDomain', 'projectId', 'appId'];
+  var missing = NEED.filter(function (k) { return !(CFG && String(CFG[k] || '').trim()); });
+  var READY = missing.length === 0;
+  var CONFIG_PROBLEM = READY ? null :
+    'إعدادات Firebase ناقصة (' + missing.join(' / ') + '). الموقع شغال في وضع تجريبي لحد ما تتكمل.';
   var ADMIN = (window.MUF_ADMIN_EMAILS || []).map(function (e) { return (e || '').toLowerCase(); });
   var K_USER = 'mufaredon.auth.demo.user.v1';
   var K_USERS = 'mufaredon.auth.demo.users.v1';
@@ -30,8 +34,33 @@
     return 'MUF-' + String(courseId).toUpperCase().slice(0, 4) + '-' + y + '-' + r;
   }
 
+  function friendly(e) {
+    var code = (e && e.code) ? String(e.code) : '';
+    var msg = (e && e.message) ? String(e.message) : '';
+    var raw = (code + ' ' + msg).toLowerCase();
+    var text = null;
+    if (raw.indexOf('auth/email-already-in-use') > -1) text = 'الإيميل ده متسجل قبل كده، جرّب تدخل بيه.';
+    else if (raw.indexOf('auth/invalid-email') > -1) text = 'الإيميل مش مظبوط.';
+    else if (raw.indexOf('auth/weak-password') > -1) text = 'كلمة السر ضعيفة: خليها ٦ حروف على الأقل.';
+    else if (raw.indexOf('auth/invalid-credential') > -1 || raw.indexOf('auth/wrong-password') > -1 || raw.indexOf('auth/user-not-found') > -1) text = 'الإيميل أو كلمة السر غير صحيحة.';
+    else if (raw.indexOf('auth/operation-not-allowed') > -1) text = 'طريقة الدخول دي مش مفعّلة في Firebase: فعّل Email/Password وGoogle من Authentication ← Sign-in method.';
+    else if (raw.indexOf('auth/unauthorized-domain') > -1) text = 'الدومين ده مش مسموح في Firebase Auth: ضيفه من Authentication ← Settings ← Authorized domains.';
+    else if (raw.indexOf('popup') > -1) text = 'نافذة دخول جوجل اتقفلت قبل ما تكمل، جرّب تاني.';
+    else if (raw.indexOf('auth/too-many-requests') > -1) text = 'محاولات كتير في وقت قصير، استنى شوية وجرّب تاني.';
+    else if (raw.indexOf('permission-denied') > -1 || raw.indexOf('insufficient permissions') > -1) text = 'Firestore رافض العملية: قواعد الأمان لسه مش متنشورة (Firestore ← Rules)، أو الإيميل ده مش من إيميلات الفريق.';
+    else if (raw.indexOf('failed-precondition') > -1) text = 'قاعدة بيانات Firestore مش متظبطة في المشروع.';
+    else if (raw.indexOf('unavailable') > -1 || raw.indexOf('network-request-failed') > -1 || raw.indexOf('failed to fetch') > -1 || raw.indexOf('dynamically imported') > -1) text = 'مش قادر أوصل لـFirebase، اتأكد من الاتصال بالإنترنت وجرّب تاني.';
+    else if (raw.indexOf('auth/internal-error') > -1) text = 'Firebase رجّع خطأ داخلي، جرّب تاني بعد شوية.';
+    if (!text) text = 'حصل خطأ: ' + (msg || code || 'غير معروف');
+    var err = new Error(text);
+    err.code = code;
+    err.original = msg;
+    return err;
+  }
+
   var API = {
     mode: READY ? 'firebase' : 'demo',
+    configProblem: CONFIG_PROBLEM,
     adminEmails: ADMIN,
 
     isAdmin: function (user) { return !!(user && ADMIN.indexOf((user.email || '').toLowerCase()) > -1); },
@@ -169,6 +198,17 @@
       };
     }
   };
+
+  var WRAP = ['signUp', 'signIn', 'signInGoogle', 'saveName', 'signOut', 'issueCertificate', 'getCertificate', 'myCertificates', 'adminData'];
+  WRAP.forEach(function (k) {
+    var orig = API[k];
+    if (typeof orig !== 'function') return;
+    API[k] = function () {
+      var args = arguments, self = this;
+      return Promise.resolve().then(function () { return orig.apply(self, args); })
+        .catch(function (e) { throw friendly(e); });
+    };
+  });
 
   window.MufAuth = API;
 })();
