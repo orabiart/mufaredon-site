@@ -1,4 +1,13 @@
 (function () {
+
+  /* تحميل وحدة التحميل في صفحات الدروس وصفحة الدورة */
+  if (document.querySelector('.video-embed, .lesson-row') && !document.getElementById('dl-script')) {
+    var dl = document.createElement('script');
+    dl.id = 'dl-script';
+    dl.src = 'assets/js/downloads.js';
+    dl.defer = true;
+    document.head.appendChild(dl);
+  }
   var burger = document.querySelector('.burger');
   var panel = document.getElementById('mobile-nav');
   if (!burger || !panel) return;
