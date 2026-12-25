@@ -1,0 +1,28 @@
+{
+  "updated": "2026-12-25",
+  "note": "مفتاح كل درس = اسم صفحة الدرس بدون .html. ضيف ملفات الدرس في files: type (audio/video)، format، label، url، size_bytes. لو الملف على GitHub Releases حط لينك التحميل المباشر.",
+  "lessons": {
+    "lesson-quran-01": {
+      "files": [
+        {
+          "type": "audio",
+          "format": "MP3",
+          "label": "الملف الصوتي MP3",
+          "url": "assets/media/fi-sohbat-al-quran-01-al-fatiha.mp3",
+          "size_bytes": 320618,
+          "placeholder": true
+        },
+        {
+          "type": "video",
+          "format": "MP4",
+          "label": "ملف الفيديو MP4",
+          "url": "assets/media/fi-sohbat-al-quran-01-al-fatiha.mp4",
+          "size_bytes": 62903,
+          "placeholder": true
+        }
+      ]
+    },
+    "lesson-quran-02": { "files": [] },
+    "lesson-quran-03": { "files": [] }
+  }
+}
